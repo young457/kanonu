@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستشار قانوني</title>
+    <!-- تضمين خط Inter من جوجل -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <!-- تضمين مكتبة Tailwind CSS من خلال CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تهيئة Tailwind لتفعيل الألوان والخطوط المخصصة -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0A192F', // لون أزرق داكن جداً
+              secondary: '#64FFDA', // لون فيروزي فاتح
+              tertiary: '#CCD6F6', // لون نص فاتح
+              accent: '#8892B0', // لون نص ثانوي
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #0A192F;
+        color: #CCD6F6;
+      }
+      .section-title::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 2px;
+        background-color: #64FFDA;
+        margin-top: 8px;
+        border-radius: 9999px;
+      }
+      .card {
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+      }
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      }
+    </style>
+</head>
+<body class="bg-primary text-tertiary font-sans">
+
+    <!-- شريط التنقل (العلوي) -->
+    <header class="sticky top-0 z-50 bg-primary/90 backdrop-blur-sm shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <!-- الشعار أو الاسم -->
+            <a href="#" class="text-2xl font-bold text-secondary">
+                مستشار قانوني
+            </a>
+            
+            <!-- أزرار التنقل الرئيسية -->
+            <div class="hidden md:flex items-center space-x-8 space-x-reverse text-tertiary font-medium">
+                <a href="#home" class="hover:text-secondary transition-colors duration-300">الرئيسية</a>
+                <a href="#services" class="hover:text-secondary transition-colors duration-300">الخدمات</a>
+                <a href="#about" class="hover:text-secondary transition-colors duration-300">عني</a>
+                <a href="#contact" class="hover:text-secondary transition-colors duration-300">اتصل بي</a>
+            </div>
+
+            <!-- زر قائمة الجوال (Hamburger Menu) -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-tertiary hover:text-secondary focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- قائمة الجوال (مخفية بشكل افتراضي) -->
+        <div id="mobile-menu" class="md:hidden hidden bg-primary/95 text-center py-4 space-y-4">
+            <a href="#home" class="block py-2 hover:text-secondary">الرئيسية</a>
+            <a href="#services" class="block py-2 hover:text-secondary">الخدمات</a>
+            <a href="#about" class="block py-2 hover:text-secondary">عني</a>
+            <a href="#contact" class="block py-2 hover:text-secondary">اتصل بي</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- قسم البطل (Hero Section) -->
+        <section id="home" class="relative py-20 md:py-32 flex items-center justify-center min-h-[80vh] overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <p class="text-secondary text-lg font-mono mb-4">أهلاً وسهلاً بك</p>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4">
+                    مستشارك القانوني <br class="hidden md:block"> لـ<span class="text-secondary">حلول موثوقة</span>
+                </h1>
+                <p class="text-accent text-lg md:text-xl max-w-2xl mx-auto mb-8">
+                    نقدم استشارات قانونية متخصصة وحلولًا مبتكرة لضمان حقوقك وتحقيق العدالة.
+                </p>
+                <a href="#contact" class="inline-block bg-secondary text-primary font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-white transition-colors duration-300 transform hover:scale-105">
+                    احصل على استشارة الآن
+                </a>
+            </div>
+        </section>
+
+        <!-- قسم الخدمات -->
+        <section id="services" class="py-20 bg-gray-900">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="section-title inline-block text-3xl md:text-4xl font-bold text-tertiary mb-4">خدماتنا</h2>
+                    <p class="text-accent text-lg max-w-3xl mx-auto">
+                        مجموعة واسعة من الخدمات القانونية التي تغطي كافة احتياجاتك.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- بطاقة الخدمة 1 -->
+                    <div class="bg-gray-800 rounded-2xl p-8 text-center card">
+                        <!-- أيقونة الاستشارات القانونية -->
+                        <div class="w-16 h-16 mx-auto mb-4 p-3 bg-secondary/20 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-secondary"><path d="M12 2L2 7l10 5l10 -5l-10 -5z" /><path d="M2 12l10 5l10 -5" /><path d="M2 17l10 5l10 -5" /></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-tertiary">الاستشارات القانونية</h3>
+                        <p class="text-accent">
+                            نقدم استشارات دقيقة وموثوقة لمساعدتك في اتخاذ القرارات الصحيحة وتجنب المشاكل القانونية.
+                        </p>
+                    </div>
+
+                    <!-- بطاقة الخدمة 2 -->
+                    <div class="bg-gray-800 rounded-2xl p-8 text-center card">
+                        <!-- أيقونة المحاماة والتقاضي -->
+                        <div class="w-16 h-16 mx-auto mb-4 p-3 bg-secondary/20 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-secondary"><path d="M12 3v18" /><path d="M16 16v-5.228a4 4 0 0 0 -2.44 -3.655l-2.004 -1.002a4 4 0 0 0 -3.655 -2.44l-1.002 2.004a4 4 0 0 0 -2.44 3.655v5.228" /></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-tertiary">المحاماة والتقاضي</h3>
+                        <p class="text-accent">
+                            تمثيل قانوني قوي في المحاكم لضمان تحقيق العدالة والحصول على أفضل النتائج.
+                        </p>
+                    </div>
+
+                    <!-- بطاقة الخدمة 3 -->
+                    <div class="bg-gray-800 rounded-2xl p-8 text-center card">
+                        <!-- أيقونة صياغة العقود -->
+                        <div class="w-16 h-16 mx-auto mb-4 p-3 bg-secondary/20 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-secondary"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-tertiary">صياغة العقود</h3>
+                        <p class="text-accent">
+                            إعداد ومراجعة كافة أنواع العقود والاتفاقيات لضمان حقوقك وحماية مصالحك.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم عن المستشار -->
+        <section id="about" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="section-title inline-block text-3xl md:text-4xl font-bold text-tertiary mb-4">عنّي</h2>
+                    <p class="text-accent text-lg max-w-3xl mx-auto">
+                        خبرة عميقة والتزام بالمهنية والأخلاق.
+                    </p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-12">
+                    <!-- صورة المستشار (يمكن استبدالها بصورة حقيقية) -->
+                    <div class="flex-shrink-0 w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden shadow-2xl">
+                        <!--  -->
+                        <img src="1742261733046" alt="صورة المستشار" class="object-cover w-full h-full">
+                    </div>
+                    <!-- المحتوى النصي -->
+                    <div class="text-center md:text-right md:max-w-xl">
+                        <p class="text-lg text-accent leading-relaxed mb-4">
+                            أنا [اسمك]، مستشار قانوني بخبرة تزيد عن 10 سنوات في تقديم الاستشارات والتمثيل القانوني. تخصصت في مجالات [اكتب هنا مجالات تخصصك مثل القانون التجاري، العقاري، الجنائي، إلخ].
+                        </p>
+                        <p class="text-lg text-accent leading-relaxed">
+                            هدفي هو توفير حلول قانونية عملية وموثوقة لعملائي، مع الالتزام بأعلى معايير المهنية والأخلاق. أسعى دائماً لتبسيط الإجراءات المعقدة وتقديم الدعم اللازم لضمان حقوقك وتحقيق أفضل النتائج الممكنة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم اتصل بنا -->
+        <section id="contact" class="py-20 bg-gray-900">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="section-title inline-block text-3xl md:text-4xl font-bold text-tertiary mb-4">اتصل بي</h2>
+                    <p class="text-accent text-lg max-w-3xl mx-auto">
+                        للاستفسار أو حجز استشارة، يرجى ملء النموذج أدناه.
+                    </p>
+                </div>
+
+                <div class="max-w-2xl mx-auto bg-gray-800 p-8 rounded-2xl shadow-lg">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-tertiary font-medium mb-2">الاسم الكامل</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-700 bg-gray-900 text-tertiary focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-colors duration-300">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-tertiary font-medium mb-2">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-700 bg-gray-900 text-tertiary focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-colors duration-300">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-tertiary font-medium mb-2">الموضوع</label>
+                            <input type="text" id="subject" name="subject" required class="w-full px-4 py-3 rounded-lg border border-gray-700 bg-gray-900 text-tertiary focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-colors duration-300">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-tertiary font-medium mb-2">الرسالة</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-700 bg-gray-900 text-tertiary focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-colors duration-300"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="bg-secondary text-primary font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-white transition-colors duration-300 transform hover:scale-105">
+                                إرسال الرسالة
+                            </button>
+                        </div>
+                    </form>
+                    <div id="form-message" class="mt-4 text-center hidden"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="bg-primary text-accent py-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center md:flex md:items-center md:justify-between">
+            <div class="text-sm text-gray-500 mb-4 md:mb-0">
+                تم التصميم والبرمجة بواسطة [اسمك]. جميع الحقوق محفوظة © <span id="year"></span>.
+            </div>
+            <!-- أيقونات وسائل التواصل الاجتماعي -->
+            <div class="flex items-center justify-center space-x-4 space-x-reverse">
+                <a href="#" class="text-gray-500 hover:text-secondary transition-colors duration-300" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm0 9.5h-4.96v-16h4.96v16zm8.62 0h-4.96v-16h4.96v2.77c.78-1.218 2.2-2.13 4.14-2.13 4.96 0 8.52 3.868 8.52 9.479v8.521h-4.96v-7.83c0-2.31-1.928-4.2-4.18-4.2-2.253 0-4.08 1.89-4.08 4.2v7.83h-4.96z" /></svg>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-secondary transition-colors duration-300" aria-label="Twitter">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.795-1.579 2.164-2.732-.951.564-2.005.974-3.127 1.195-.89-.982-2.152-1.597-3.56-1.597-2.71 0-4.9 2.19-4.9 4.9 0 .385.044.757.128 1.116-4.07-2.049-7.696-4.305-10.126-7.561-.424.729-.667 1.578-.667 2.486 0 1.701.867 3.205 2.188 4.09-.806-.025-1.562-.247-2.227-.614v.062c0 2.373 1.68 4.354 3.908 4.81-1.025.279-2.112.428-3.238.428-.79 0-1.55-.078-2.29-.215.62 1.93 2.43 3.35 4.57 3.396-1.666 1.304-3.774 2.083-6.06 2.083-.393 0-.783-.023-1.168-.07h-.08c2.152 1.385 4.717 2.19 7.488 2.19 8.983 0 13.923-7.442 13.923-13.886 0-.211-.005-.42-.014-.629.96-.695 1.79-1.564 2.45-2.55z" /></svg>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-secondary transition-colors duration-300" aria-label="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.923c0-.527.472-.777 1.096-.777h2.904v-4h-3c-4.321 0-5 3.34-5 5.5v2.423z" /></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript لتفعيل قائمة الجوال ومعالجة النموذج -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // الحصول على زر القائمة وقائمة الجوال
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // إضافة مستمع لحدث النقر على الزر
+            mobileMenuButton.addEventListener('click', () => {
+                // تبديل فئة 'hidden' لإظهار أو إخفاء القائمة
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // تحديث السنة في التذييل
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // معالجة نموذج الاتصال (مثال بسيط)
+            const contactForm = document.getElementById('contact-form');
+            const formMessage = document.getElementById('form-message');
+
+            contactForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // منع الإرسال الافتراضي
+
+                // إظهار رسالة النجاح (يمكن استبدالها بإرسال حقيقي للبيانات)
+                formMessage.textContent = 'تم إرسال رسالتك بنجاح! شكراً لك.';
+                formMessage.classList.remove('hidden');
+                formMessage.classList.add('text-green-400'); // لون أخضر فاتح للرسالة
+
+                // مسح النموذج
+                contactForm.reset();
+
+                // إخفاء الرسالة بعد 5 ثوان
+                setTimeout(() => {
+                    formMessage.classList.add('hidden');
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
